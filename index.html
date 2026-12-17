@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheng Guo (Guo Wuche) — Game Designer, Lead Writer & zh-CN Game Localization</title>
+  <meta name="description" content="Cheng Guo (Guo Wuche): 7 years in game development, design, and lead narrative writing in Hangzhou. Offering EN to Simplified Chinese (zh-CN) game localization, translation, proofreading, and gameplay/UI text review for indie games." />
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-muted: #f1efe9;
+      --ink: #18181b;
+      --ink-secondary: #4a4a52;
+      --ink-muted: #71717a;
+      --border: #e4e2dc;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --accent-dark: #92400e;
+      --danger-bg: #fef2f2;
+      --danger-ink: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-ink: #065f46;
+      --radius: 10px;
+      --max-w: 940px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      --font-serif: Georgia, "Noto Serif SC", "Songti SC", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(146, 64, 14, 0.25);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Language visibility */
+    body[data-lang="en"] [data-i18n="zh"] { display: none !important; }
+    body[data-lang="zh"] [data-i18n="en"] { display: none !important; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 247, 244, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      border: none;
+    }
+    .brand span {
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-left: 6px;
+      font-size: 0.88rem;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
+    .nav-links a {
+      color: var(--ink-secondary);
+      border: none;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 2px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    /* Main container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 740px;
+      margin-bottom: 22px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+    .meta-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #2e2e34;
+      color: #fff;
+      border-color: #2e2e34;
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Sections */
+    section {
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .section-lead {
+      margin-top: 8px;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+      max-width: 720px;
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+    }
+    .credit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .credit-role {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+    .credit-period {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    .credit-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Sample box */
+    .notice-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .sample-top {
+      background: var(--surface-muted);
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+    .severity {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .sample-body {
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .sample-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      font-size: 0.9rem;
+      align-items: baseline;
+    }
+    .sample-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .diff-bad {
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .diff-good {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-muted);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    td { color: var(--ink-secondary); }
+
+    /* Timeline */
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .tl-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .tl-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      padding-top: 3px;
+    }
+    .tl-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .tl-org {
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+    .tl-list {
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+    .tl-list li { margin-bottom: 4px; }
+
+    /* Working style list */
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+    .check-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+    .check-list li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .check-list strong { color: var(--ink); }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 760px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      .tl-item, .sample-row { grid-template-columns: 1fr; gap: 4px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">Cheng Guo <span>/ Guo Wuche · 郭成</span></a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#focus"><span data-i18n="en">Focus</span><span data-i18n="zh">专长</span></a>
+          <a href="#credits"><span data-i18n="en">Shipped Titles</span><span data-i18n="zh">上线作品</span></a>
+          <a href="#sample"><span data-i18n="en">Review Sample</span><span data-i18n="zh">审校示例</span></a>
+          <a href="#experience"><span data-i18n="en">Background</span><span data-i18n="zh">履历</span></a>
+          <a href="#contact"><span data-i18n="en">Contact</span><span data-i18n="zh">联系</span></a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="eyebrow">
+        <span data-i18n="en">Game Designer &amp; Lead Writer · EN → zh-CN Game Translation &amp; Localization Review</span>
+        <span data-i18n="zh">游戏策划与主文案 · 简中游戏本地化翻译与审校</span>
+      </div>
+
+      <h1>
+        <span data-i18n="en">Cheng Guo <span style="font-weight:400; color:var(--ink-muted);">(Guo Wuche)</span></span>
+        <span data-i18n="zh">郭成 <span style="font-weight:400; color:var(--ink-muted);">(Guo Wuche)</span></span>
+      </h1>
+
+      <p class="hero-sub">
+        <span data-i18n="en">
+          ~7 years in game development, game design, and lead narrative writing in Hangzhou, China. I offer English to Simplified Chinese (zh-CN) game translation, proofreading, and gameplay/UI text review—helping indie teams and publishers ship natural Chinese prose with accurate mechanics, tooltips, and dialogue.
+        </span>
+        <span data-i18n="zh">
+          常驻杭州，约 7 年游戏开发、策划与主文案经验。面向海外独立游戏团队与发行商，提供英译简中（EN → zh-CN）游戏本地化翻译、已有译稿审校与玩法文本复核——兼顾技能词条、UI 逻辑准确与中文叙事自然表达。
+        </span>
+      </p>
+
+      <div class="meta-row">
+        <span class="meta-item">
+          <span data-i18n="en"><strong>Location:</strong> Hangzhou, China (UTC+8)</span>
+          <span data-i18n="zh"><strong>地点：</strong>中国杭州（UTC+8）</span>
+        </span>
+        <span class="meta-item">
+          <span data-i18n="en"><strong>Languages:</strong> Native Simplified Chinese (zh-CN) · Written English</span>
+          <span data-i18n="zh"><strong>语言：</strong>简体中文母语 · 英文书面异步沟通</span>
+        </span>
+        <span class="meta-item">
+          <span data-i18n="en"><strong>Background:</strong> B.S. Applied Physics · 2x Chinese Sci-Fi Nebula Awards Selection Judge</span>
+          <span data-i18n="zh"><strong>背景：</strong>应用物理学本科 · 两届全球华语科幻星云奖推选评委</span>
+        </span>
+      </div>
+
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">
+          <span data-i18n="en">Get in Touch</span>
+          <span data-i18n="zh">商务联系</span>
+        </a>
+        <a href="#sample" class="btn btn-ghost">
+          <span data-i18n="en">View Mechanics Review Sample</span>
+          <span data-i18n="zh">查看机制审校示例</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- FOCUS -->
+    <section id="focus">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span data-i18n="en">01 / What I Catch</span>
+          <span data-i18n="zh">01 / 核心价值</span>
+        </div>
+        <h2>
+          <span data-i18n="en">A Game Designer’s Eye on zh-CN Game Translation &amp; Review</span>
+          <span data-i18n="zh">用游戏策划与主文案的视角做简中本地化翻译与审校</span>
+        </h2>
+        <p class="section-lead">
+          <span data-i18n="en">
+            Whether translating English game text into Simplified Chinese from scratch or reviewing an existing zh-CN draft, I focus on keeping both gameplay mechanics and narrative tone faithful to the original design.
+          </span>
+          <span data-i18n="zh">
+            无论是从零将英文游戏文本本地化为简体中文，还是对已有简中译稿进行二次审校排雷，我都兼顾玩法机制的严谨性与中文叙事的自然度。
+          </span>
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>
+            <span data-i18n="en">Mechanics &amp; Tooltip Logic</span>
+            <span data-i18n="zh">玩法规则与技能词条排雷</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Verify who triggers an effect, who benefits, before/after timing, counts, caps, resets, and exceptions across skills, items, cards, and UI strings.</span>
+            <span data-i18n="zh">逐项核对触发者、受益对象、前后时机、次数上下限、重置条件与例外规则，避免译文误导玩家策略。</span>
+          </p>
+          <div class="tag-row">
+            <span class="tag">Tooltips</span>
+            <span class="tag">UI / HUD</span>
+            <span class="tag">Systems</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span data-i18n="en">Narrative Tone &amp; Voice</span>
+            <span data-i18n="zh">叙事口吻与角色设定打磨</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Ensure dialogue, quests, and codex entries fit character relationships and genre atmosphere—especially sci-fi, horror, mystery, and narrative-heavy indie titles.</span>
+            <span data-i18n="zh">兼顾人物关系、叙事氛围与体裁风格，尤其擅长科幻、悬疑、怪谈、剧情向及策略类游戏的中文表达优化。</span>
+          </p>
+          <div class="tag-row">
+            <span class="tag">Dialogue</span>
+            <span class="tag">Worldbuilding</span>
+            <span class="tag">Terminology</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>
+            <span data-i18n="en">Clean String-ID Deliverables</span>
+            <span data-i18n="zh">面向开发者的逐 ID 交付</span>
+          </h3>
+          <p>
+            <span data-i18n="en">Deliver a structured XLSX sheet by String ID with Keep / Revise / Query decisions, tag &amp; variable verification, and concise English explanations—never rewriting sound lines unnecessarily.</span>
+            <span data-i18n="zh">按 String ID 输出结构化 XLSX：逐条标明“保留 / 修改 / 提问”，核验占位符与富文本标签，并附简明英文说明，不为凑工作量改写原本正确的句子。</span>
+          </p>
+          <div class="tag-row">
+            <span class="tag">String ID</span>
+            <span class="tag">XLSX</span>
+            <span class="tag">EN Rationale</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHIPPED CREDITS -->
+    <section id="credits">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span data-i18n="en">02 / Shipped Games &amp; Projects</span>
+          <span data-i18n="zh">02 / 已上线与公开作品</span>
+        </div>
+        <h2>
+          <span data-i18n="en">Selected Game Credits</span>
+          <span data-i18n="zh">代表项目履历</span>
+        </h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="credit-head">
+            <h3>
+              <span data-i18n="en">驱入虚空 (Into the Void)</span>
+              <span data-i18n="zh">《驱入虚空》</span>
+            </h3>
+            <span class="credit-period">2022–2025</span>
+          </div>
+          <div class="credit-role">
+            <span data-i18n="en">Lead Writer · Multi-Platform Anime TPS · 500,000+ Players</span>
+            <span data-i18n="zh">主文案 · 多平台二次元 TPS · 全平台 50 万+ 玩家</span>
+          </div>
+          <p>
+            <span data-i18n="en">Owned core worldbuilding, main &amp; side quest narrative, and system design packaging. Managed the writing team’s review pipeline and collaborated across system, art, and audio teams through its Jan 2025 release.</span>
+            <span data-i18n="zh">主导世界观与核心设定、主支线关键剧情及各游戏系统包装；负责文案组任务分配与质量验收，与系统/美术/音效跨部门协作推进 2025 年 1 月全平台上线。</span>
+          </p>
+          <a class="credit-link" href="https://www.taptap.cn/app/273409" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="en">View on TapTap ↗</span>
+            <span data-i18n="zh">查看 TapTap 页面 ↗</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="credit-head">
+            <h3>
+              <span data-i18n="en">七日谈 (Seven Days)</span>
+              <span data-i18n="zh">《七日谈》</span>
+            </h3>
+            <span class="credit-period">2025–2026</span>
+          </div>
+          <div class="credit-role">
+            <span data-i18n="en">Lead Designer &amp; Lead Writer · Weird-Tale Horror AVG</span>
+            <span data-i18n="zh">主策划 / 主文案 · 怪谈恐怖 AVG</span>
+          </div>
+          <p>
+            <span data-i18n="en">Designed core narrative structure, branching investigation scripts, and scene asset specifications for a Chinese weird-tale horror adventure game with a playable Demo released on Steam.</span>
+            <span data-i18n="zh">担任主策划与主文案，主导剧情架构、多日调查执行脚本与场景表现需求，试玩 Demo 已上架 Steam。</span>
+          </p>
+          <a class="credit-link" href="https://store.steampowered.com/app/4573040/_Demo/" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="en">View Steam Demo ↗</span>
+            <span data-i18n="zh">查看 Steam Demo ↗</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="credit-head">
+            <h3>
+              <span data-i18n="en">送别 (Farewell)</span>
+              <span data-i18n="zh">《送别》</span>
+            </h3>
+            <span class="credit-period">2019–2021</span>
+          </div>
+          <div class="credit-role">
+            <span data-i18n="en">Indie Producer &amp; Narrative Designer · Sci-Fi Pixel Narrative</span>
+            <span data-i18n="zh">独立游戏制作人 / 文案策划 · 科幻像素剧情向</span>
+          </div>
+          <p>
+            <span data-i18n="en">Built an indie team from scratch and led pitching, script adaptation from a sci-fi story, production, and release on Steam.</span>
+            <span data-i18n="zh">从零组建独立游戏团队，全程负责立项、科幻小说改编剧本、研发推进与 Steam 发行。</span>
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="credit-head">
+            <h3>
+              <span data-i18n="en">狐问六爻 (Divination App)</span>
+              <span data-i18n="zh">《狐问六爻》</span>
+            </h3>
+            <span class="credit-period">2025–2026</span>
+          </div>
+          <div class="credit-role">
+            <span data-i18n="en">Producer &amp; Designer · Lightweight Mobile Release</span>
+            <span data-i18n="zh">策划与制作 · 轻量独立应用</span>
+          </div>
+          <p>
+            <span data-i18n="en">Led lightweight independent product development and publishing for a Chinese divination utility app released on Google Play.</span>
+            <span data-i18n="zh">主导轻量化六爻占卜应用的设计、打磨与海外商店上架。</span>
+          </p>
+          <a class="credit-link" href="https://play.google.com/store/apps/details?id=world.quantus.liuyao" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="en">View on Google Play ↗</span>
+            <span data-i18n="zh">查看 Google Play 页面 ↗</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CALIBRATION SAMPLE -->
+    <section id="sample">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span data-i18n="en">03 / Illustrative Review Sample</span>
+          <span data-i18n="zh">03 / 机制审校示范题</span>
+        </div>
+        <h2>
+          <span data-i18n="en">How I Flag Gameplay-Altering Localization Bugs</span>
+          <span data-i18n="zh">我如何排查会改变玩家决策的翻译错误</span>
+        </h2>
+      </div>
+
+      <div class="notice-pill">
+        <span data-i18n="en"><strong>Transparency Note:</strong> The example below is a fictional, AI-assisted calibration exercise created to illustrate my review format—not a client asset or live-build test.</span>
+        <span data-i18n="zh"><strong>透明说明：</strong>以下为虚构的 AI 辅助校准练习题，仅用于展示我的审校维度与交付格式，非商业客户素材，未做实机测试。</span>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-top">
+          <span>String ID: <strong>TILE_017</strong> · Decision: <strong>Revise &amp; Query</strong></span>
+          <span class="severity">Severity: Gameplay-Altering</span>
+        </div>
+        <div class="sample-body">
+          <div class="sample-row">
+            <div class="sample-label">English Source</div>
+            <div>“Every 3 ore tiles cleared this turn, your next tile cleared grants +5 Gold.”</div>
+          </div>
+          <div class="sample-row">
+            <div class="sample-label">Flawed zh-CN</div>
+            <div class="diff-bad">本回合每消除 3 个矿石格，第 3 个矿石格额外获得 5 金币。</div>
+          </div>
+          <div class="sample-row">
+            <div class="sample-label">Suggested zh-CN</div>
+            <div class="diff-good">本回合每消除 3 个矿石格，下一次消除格子时额外获得 5 金币。</div>
+          </div>
+          <div class="sample-row">
+            <div class="sample-label">Rationale (EN)</div>
+            <div>
+              The current Chinese grants +5 Gold on the 3rd ore tile itself instead of the <em>next</em> cleared tile. That changes player strategy (players no longer need a 4th clear in the same turn and may misplan combo sequencing).
+            </div>
+          </div>
+          <div>
+            <div class="sample-label" style="margin-bottom:6px;">Expected Behavior &amp; Designer Query</div>
+            <table>
+              <thead>
+                <tr>
+                  <th><span data-i18n="en">Sequence</span><span data-i18n="zh">操作顺序</span></th>
+                  <th><span data-i18n="en">Expected Outcome / Query</span><span data-i18n="zh">应有表现 / 需向策划确认</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span data-i18n="en">3 Ore → 1 Dirt</span><span data-i18n="zh">3 矿石后接 1 泥土</span></td>
+                  <td><span data-i18n="en">The 4th tile (Dirt) triggers +5 Gold.</span><span data-i18n="zh">第 4 格（泥土）获得额外 5 金币。</span></td>
+                </tr>
+                <tr>
+                  <td><span data-i18n="en">6 Ore → 1 Dirt</span><span data-i18n="zh">6 矿石后接 1 泥土</span></td>
+                  <td><span data-i18n="en">Both the 4th and 7th tiles trigger +5 Gold.</span><span data-i18n="zh">第 4 格与第 7 格各获得额外 5 金币。</span></td>
+                </tr>
+                <tr>
+                  <td><span data-i18n="en">3 Ore → End Turn</span><span data-i18n="zh">第 3 格矿石后结束回合</span></td>
+                  <td><span data-i18n="en">Bonus does not carry over to the next turn’s first tile.</span><span data-i18n="zh">下一回合第一格不继承该奖励。</span></td>
+                </tr>
+                <tr>
+                  <td><span data-i18n="en">Simultaneous Multi-Clear</span><span data-i18n="zh">多格同时消除</span></td>
+                  <td><span data-i18n="en"><strong>Query for designer:</strong> Confirm resolution order before assuming behavior.</span><span data-i18n="zh"><strong>提问策划：</strong>需确认结算顺序，不臆测设计。</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span data-i18n="en">04 / Experience &amp; Recognition</span>
+          <span data-i18n="zh">04 / 完整职业经历与荣誉</span>
+        </div>
+        <h2>
+          <span data-i18n="en">Industry Background</span>
+          <span data-i18n="zh">从业背景</span>
+        </h2>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2026.08 – Present</div>
+          <div>
+            <div class="tl-title"><span data-i18n="en">Game Narrative Writer &amp; Film/Video Screenwriter</span><span data-i18n="zh">游戏文案策划 / 游戏与影视编剧</span></div>
+            <div class="tl-org"><span data-i18n="en">Jiaxing Jiuzhou Culture Media (Hangzhou) &amp; Hangzhou Game Studio</span><span data-i18n="zh">嘉兴九州文化传媒有限公司（杭州）&amp; 杭州某游戏公司</span></div>
+            <ul class="tl-list">
+              <li><span data-i18n="en">Game writer at Jiaxing Jiuzhou Culture Media (Hangzhou) on interactive FMV game projects, covering pitch decks, trailer/PV scripts, and full interactive scripts.</span><span data-i18n="zh">在嘉兴九州文化传媒（杭州）担任互动影游项目编剧，负责立项策划案、PV 方案脚本及游戏剧本设计与写作。</span></li>
+              <li><span data-i18n="en">Concurrently working at a Hangzhou game studio as a Game Narrative Designer and Film/Video Screenwriter.</span><span data-i18n="zh">同时在杭州某游戏公司担任游戏文案策划与影视编剧。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2025.06 – 2026.08</div>
+          <div>
+            <div class="tl-title"><span data-i18n="en">Producer / Lead Designer &amp; Narrative Designer</span><span data-i18n="zh">制作人 / 文案策划</span></div>
+            <div class="tl-org"><span data-i18n="en">Hangzhou Cherry Star Technology</span><span data-i18n="zh">杭州樱桃星科技有限公司</span></div>
+            <ul class="tl-list">
+              <li><span data-i18n="en">Lead Designer &amp; Lead Writer on horror AVG <em>Seven Days</em> (Demo live on Steam).</span><span data-i18n="zh">担任怪谈恐怖 AVG《七日谈》主策划、主文案（Demo 已上架 Steam）。</span></li>
+              <li><span data-i18n="en">Narrative Designer on Chinese horror TPS+ACT project <em>Codename: Extinguish</em> (《代号：熄灭》, in development), and led lightweight indie titles.</span><span data-i18n="zh">参与中式恐怖 TPS+ACT 游戏《代号：熄灭》（研发中）文案策划，并主导轻量独立应用研发与对接发行。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2022.02 – 2025.06</div>
+          <div>
+            <div class="tl-title"><span data-i18n="en">Lead Writer</span><span data-i18n="zh">主文案</span></div>
+            <div class="tl-org"><span data-i18n="en">Hangzhou Jinzhangshu Technology</span><span data-i18n="zh">杭州紧张树科技有限公司</span></div>
+            <ul class="tl-list">
+              <li><span data-i18n="en">Lead Writer for multi-platform anime TPS <em>Into the Void</em> (launched Jan 2025, 500,000+ players across platforms).</span><span data-i18n="zh">担任多平台二次元 TPS《驱入虚空》主文案（2025 年 1 月上线，全平台 50 万+ 玩家）。</span></li>
+              <li><span data-i18n="en">Built core worldbuilding, main/side quests, and system packaging; managed writing team reviews, onboarding, and marketing/compliance copy.</span><span data-i18n="zh">统筹世界观、主支线剧情与系统包装，负责文案组排期与质量验收，并协同宣发与送审文本。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2019.12 – 2021.12</div>
+          <div>
+            <div class="tl-title"><span data-i18n="en">Indie Game Producer &amp; Narrative Designer</span><span data-i18n="zh">独立游戏制作人 / 文案策划</span></div>
+            <div class="tl-org"><span data-i18n="en">Henan Huoma Culture Media</span><span data-i18n="zh">河南火马文化传媒有限公司</span></div>
+            <ul class="tl-list">
+              <li><span data-i18n="en">Founded an indie team from scratch and shipped sci-fi pixel narrative game <em>Farewell</em> on Steam.</span><span data-i18n="zh">从零组建独立游戏团队，全程负责立项、研发与发行，主导的科幻像素剧情独游《送别》上架 Steam。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2015.06 – 2019.12</div>
+          <div>
+            <div class="tl-title"><span data-i18n="en">Co-Founder &amp; Chief Sci-Fi Editor</span><span data-i18n="zh">联合创始人 / 科幻主笔</span></div>
+            <div class="tl-org"><span data-i18n="en">Henan Huoma Culture Media (Huoma Sci-Fi)</span><span data-i18n="zh">河南火马文化传媒有限公司（火马科幻）</span></div>
+            <ul class="tl-list">
+              <li><span data-i18n="en">Selection Judge for the 8th &amp; 9th Global Chinese Science Fiction Nebula Awards.</span><span data-i18n="zh">担任第八届、第九届「全球华语科幻星云奖」推选评委。</span></li>
+              <li><span data-i18n="en">Silver Award (sci-fi fiction/screenplay) &amp; Best Innovation Award (Huoma Sci-Fi) at the Morning Star · Waterdrop Asia-Pacific Sci-Fi Film Industry Competition.</span><span data-i18n="zh">获「晨星·水滴 亚太科幻电影工业大赛」小说/剧本银奖及最佳创新创意奖。</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2013.09 – 2018.07</div>
+          <div>
+            <div class="tl-title"><span data-i18n="en">B.S. in Applied Physics</span><span data-i18n="zh">应用物理学（本科）</span></div>
+            <div class="tl-org"><span data-i18n="en">Zhengzhou University</span><span data-i18n="zh">郑州大学</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKING STYLE & CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <div class="section-kicker">
+          <span data-i18n="en">05 / Collaboration &amp; Contact</span>
+          <span data-i18n="zh">05 / 合作方式与联系</span>
+        </div>
+        <h2>
+          <span data-i18n="en">Working Together</span>
+          <span data-i18n="zh">协作原则与联系方式</span>
+        </h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3><span data-i18n="en">Scope &amp; Boundaries</span><span data-i18n="zh">合作范围与说明</span></h3>
+          <ul class="check-list">
+            <li><span data-i18n="en"><strong>Services:</strong> EN → zh-CN game localization (translation, proofreading, MTPE / second review of existing Chinese drafts) across tooltips, skills, UI, quests, store pages, and dialogue.</span><span data-i18n="zh"><strong>服务范围：</strong>英译简中游戏本地化翻译、已有中文译稿审校与润色，覆盖技能词条、UI、任务提示、商店页与剧情对白。</span></li>
+            <li><span data-i18n="en"><strong>Communication:</strong> Written asynchronous English or Chinese (UTC+8); flexible small-batch or milestone-based delivery.</span><span data-i18n="zh"><strong>协作方式：</strong>中英文书面异步沟通（UTC+8），支持小批次或按里程碑灵活交付。</span></li>
+            <li><span data-i18n="en"><strong>Confidentiality &amp; tools:</strong> Unreleased builds or scripts are never shared with third-party tools or models without explicit written permission.</span><span data-i18n="zh"><strong>保密与工具边界：</strong>未经书面明确许可，绝不向任何第三方工具或模型提交未公开稿件。</span></li>
+            <li><span data-i18n="en"><strong>Honest credentials:</strong> ~7 years of game dev, design &amp; writing experience; now expanding into freelance EN → zh-CN game localization and review.</span><span data-i18n="zh"><strong>如实说明：</strong>约 7 年游戏研发、策划与文案履历，现拓展面向独立游戏的简中本地化翻译与审校。</span></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><span data-i18n="en">Contact</span><span data-i18n="zh">联系我</span></h3>
+          <p style="margin-bottom:14px;">
+            <span data-i18n="en">For EN → zh-CN translation, localization proofreading, or small-batch review inquiries, please share your approximate word count, genre, and target timeline (no unreleased files needed upfront).</span>
+            <span data-i18n="zh">如需咨询简中游戏翻译、译稿审校或小批次试单，欢迎邮件告知大致词数、游戏类型与期望时间（初步沟通无需发送未公开原稿）。</span>
+          </p>
+          <p style="margin-bottom:10px; font-family:var(--font-mono); font-size:0.9rem;">
+            <strong>Email:</strong> <a href="mailto:zzuphy@gmail.com">zzuphy@gmail.com</a>
+          </p>
+          <p style="font-family:var(--font-mono); font-size:0.86rem; color:var(--ink-muted);">
+            <strong>GitHub:</strong> <a href="https://github.com/GuoWuche" target="_blank" rel="noopener noreferrer">github.com/GuoWuche</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Cheng Guo (Guo Wuche) · Hangzhou, China</span>
+    <span>
+      <span data-i18n="en">Game Design · Narrative Writing · EN → zh-CN Game Localization</span>
+      <span data-i18n="zh">游戏策划 · 叙事文案 · 简中游戏本地化翻译与审校</span>
+    </span>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+    }
+  </script>
+</body>
+</html>
